@@ -158,12 +158,12 @@ function MobileProjectDeck() {
 }
 
 const homeProjectHighlights = [
-  { id: 'skin-laser-clinic', eyebrow: 'HEALTHCARE / DR. HINA', title: 'Zahra Clinic website', summary: 'A clinic website presenting treatments, service information and a clear appointment enquiry path.', focus: 'Clinic services · Appointment enquiries' },
-  { id: 'client-requirement', eyebrow: 'TOOLS & PLATFORMS / AALIYAN', title: 'Client Requirement portal', summary: 'A guided portal that helps clients describe website needs, review their answers and share a project brief.', focus: 'Guided intake · Shareable project brief' },
-  { id: 'cafe', eyebrow: 'FOOD & HOSPITALITY / CAFÉ AROMA', title: 'Café Aroma website', summary: 'A café experience with an interactive menu, featured specials, a photo gallery and clear contact actions.', focus: 'Interactive menu · Contact and ordering CTA' },
-  { id: 'hair-transplant', eyebrow: 'HEALTHCARE / SELECTED WORK', title: 'Hair transplant website', summary: 'A clinic-focused site with procedure information, a before-and-after gallery, team profiles and a contact path.', focus: 'Treatment information · Clinic enquiries' },
-  { id: 'real-estate', eyebrow: 'REAL ESTATE / SELECTED WORK', title: 'Real estate website', summary: 'A property browsing experience with listings, search controls and lead-capture features for a Gulf-market demo.', focus: 'Property listings · Search · Lead capture' },
-  { id: 'gym', eyebrow: 'FITNESS / SELECTED WORK', title: 'Gym website', summary: 'A fitness studio site presenting programs, trainer profiles, class schedules and membership calls to action.', focus: 'Programs · Schedules · Membership enquiries' },
+  { id: 'skin-laser-clinic', eyebrow: 'HEALTHCARE / DR. HINA', title: 'Zahra Clinic website', summary: 'The site gives patients a simple way to learn about treatments, get to know the clinic and send an appointment enquiry.', focus: 'Treatments · Clinic information · Appointment enquiries' },
+  { id: 'client-requirement', eyebrow: 'TOOLS & PLATFORMS / AALIYAN', title: 'Client Requirement portal', summary: 'Clients answer the website questions step by step, check their responses and leave with a brief they can share.', focus: 'Guided questions · Review answers · Share a brief' },
+  { id: 'cafe', eyebrow: 'FOOD & HOSPITALITY / CAFÉ AROMA', title: 'Café Aroma website', summary: 'A café site for browsing the menu and specials, looking through photos and finding a clear way to get in touch or order.', focus: 'Menu · Specials · Gallery · Contact' },
+  { id: 'hair-transplant', eyebrow: 'HEALTHCARE / SELECTED WORK', title: 'Hair transplant website', summary: 'Visitors can explore procedures, meet the team and view before-and-after examples, then get in touch through the site.', focus: 'Procedures · Team · Before and after' },
+  { id: 'real-estate', eyebrow: 'REAL ESTATE / SELECTED WORK', title: 'Real estate website', summary: 'The demo brings property listings and search controls together, with a clear path for buyers to make an enquiry.', focus: 'Listings · Search · Property enquiries' },
+  { id: 'gym', eyebrow: 'FITNESS / SELECTED WORK', title: 'Gym website', summary: 'Programs, trainers and class times sit in one place, with straightforward prompts for people asking about membership.', focus: 'Programs · Trainers · Classes · Membership' },
 ];
 
 function HomeProjectHighlights(){
@@ -181,7 +181,7 @@ function HomeProjectHighlights(){
   return <section className="section home-project-highlights" aria-labelledby="home-project-highlights-title">
     <div className="section-heading">
       <div><span className="eyebrow">PROJECT HIGHLIGHTS / 01—06</span><h2 id="home-project-highlights-title">Different briefs.<br/><em>Thoughtful builds.</em></h2></div>
-      <p>Written snapshots of selected work, based on each project’s features and purpose.</p>
+      <p>A few projects that show how we approach different business needs.</p>
     </div>
     <div className="home-highlight-desktop" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setPaused(false)}} aria-label="Project highlights scrolling carousel">
       <div className={`home-highlight-track${paused?' is-paused':''}`}>
