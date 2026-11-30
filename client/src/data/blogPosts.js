@@ -7,11 +7,11 @@ export const blogPosts = [
     category: 'Business software',
     date: '2026-11-16',
     readTime: '2 min read',
-    body: [
-      'Most businesses do not need custom software on day one. Off-the-shelf tools are often the quickest way to get moving. The question changes when your team repeatedly works around those tools instead of getting work done.',
-      'Look for repeated manual data entry, reports that take hours to assemble, inventory or appointments tracked in several places, and steps that depend on one person remembering what to do next. These are signs to map the workflow and compare the real cost of workarounds with the cost of a better-fit system.',
-      'Before building anything, document who uses the process, what information they need, and what a successful outcome looks like. A focused first release can solve one expensive bottleneck and leave room to expand once the team has real usage feedback.',
-      'The right next step may be a better configuration of existing software, an integration, or a custom system. Start with the business problem; choose the technology after you understand it.',
+    relatedService: 'pos-custom-software',
+    sections: [
+      { heading: 'Quick answer: when is custom software worth considering?', paragraphs: ['A business should consider custom software when a repeated, important workflow is poorly served by available tools and the workarounds create a measurable cost, delay or risk. A standard product or a better integration may still be the simpler answer, so map the problem before deciding to build.'] },
+      { heading: 'Signs your current tools are getting in the way', paragraphs: ['Look for staff entering the same information in several systems, reports that take hours to assemble, inventory or appointments tracked in separate places, or essential steps that rely on one person remembering what to do next. These patterns are worth investigating; they do not automatically mean a custom system is needed.', 'Write down how often the issue happens, who is affected and what it costs in time, errors or missed follow-ups. This gives the team a concrete basis for comparing available software, integrations and custom development.'] },
+      { heading: 'How to choose the next step', paragraphs: ['Document who uses the workflow, what information they need, which rules and exceptions matter, and what a successful outcome would look like. Then compare configuring an existing product, connecting tools with an integration, and building a tailored system.', 'If custom software appears appropriate, begin with one expensive bottleneck and a focused first release. A sales and inventory workflow may call for POS and custom software; test the proposed workflow with the people who will use it before expanding the scope.'] },
     ],
   },
   {

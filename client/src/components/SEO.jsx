@@ -11,8 +11,8 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     name: 'Symmetric Code',
     email: 'symmetriccode01@gmail.com',
     telephone: '+923083504631',
-    url: import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech',
-    logo: `${(import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech').replace(/\/+$/, '')}/images/symmetric-code-mark.png`,
+    url: siteUrl,
+    logo: `${siteUrl}/images/symmetric-code-mark.png`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Hyderabad',
@@ -25,7 +25,7 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Symmetric Code',
-    url: import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech',
+    url: siteUrl,
     publisher: { '@type': 'Organization', name: 'Symmetric Code' },
   };
   const faqSchema = faqItems.length ? {
@@ -34,10 +34,10 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     mainEntity: faqItems.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   } : null;
   const segments = path.split('/').filter(Boolean);
-  const breadcrumbs = [{ name: 'Home', url: import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech' }];
+  const breadcrumbs = [{ name: 'Home', url: siteUrl }];
   segments.forEach((segment, index) => breadcrumbs.push({
     name: index === segments.length - 1 && title ? title : decodeURIComponent(segment).replace(/[-_]/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase()),
-    url: `${import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech'}/${segments.slice(0, index + 1).join('/')}`,
+    url: `${siteUrl}/${segments.slice(0, index + 1).join('/')}`,
   }));
   const breadcrumbSchema = breadcrumbs.length > 1 ? {
     '@context': 'https://schema.org',
@@ -49,7 +49,7 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     '@type': 'Service',
     name: serviceData.title,
     description: serviceData.detail || serviceData.description || serviceData.intro,
-    provider: { '@type': 'Organization', name: 'Symmetric Code', url: import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech' },
+    provider: { '@type': 'Organization', name: 'Symmetric Code', url: siteUrl },
     url: canonical,
   } : null;
   const articleSchema = articleData ? {
@@ -59,8 +59,17 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     description: articleData.description,
     datePublished: articleData.date,
     author: { '@type': 'Organization', name: 'Symmetric Code' },
-    publisher: { '@type': 'Organization', name: 'Symmetric Code', url: import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech' },
+    publisher: { '@type': 'Organization', name: 'Symmetric Code', url: siteUrl },
     mainEntityOfPage: canonical,
+  } : null;
+  const webPageSchema = path ? {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: fullTitle,
+    description: description || 'Websites, apps, POS systems and automation for growing businesses.',
+    url: canonical,
+    inLanguage: 'en',
+    isPartOf: { '@type': 'WebSite', name: 'Symmetric Code', url: siteUrl },
   } : null;
   return <Helmet>
     <title>{fullTitle}</title><meta name="description" content={description || 'Websites, apps, POS systems and automation for growing businesses.'} /><meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
@@ -68,6 +77,7 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={fullTitle} /><meta name="twitter:description" content={description || 'Software built around your business.'} /><meta name="twitter:image" content={shareImage} />
     <script type="application/ld+json">{JSON.stringify(org)}</script>
     {path === '' && <script type="application/ld+json">{JSON.stringify(website)}</script>}
+    {webPageSchema && <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>}
     {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
     {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
     {serviceSchema && <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>}
