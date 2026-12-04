@@ -12,7 +12,7 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     email: 'symmetriccode01@gmail.com',
     telephone: '+923083504631',
     url: siteUrl,
-    logo: `${siteUrl}/images/symmetric-code-mark.png`,
+    logo: `${siteUrl}/images/symmetric-code-mark-192.png`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Hyderabad',

@@ -13,7 +13,7 @@
   {
     "id": "skin-laser-clinic",
     "title": "Skin & Laser Clinic Website",
-    "image": "/images/projects/zahra-clinic.jpg",
+    "image": "/images/projects/skin-laser-clinic.webp",
     "description": "Custom website for Dr. Hina's skin & laser clinic with appointment booking, service pages, image gallery, and responsive, SEO-friendly design.",
     "liveUrl": "https://www.zahraskinlaserclinicbydrhina.com/",
     "githubUrl": null,
@@ -24,7 +24,7 @@
   {
     "id": "cafe",
     "title": "Café Website",
-    "image": "/images/projects/cafe-aroma.jpg",
+    "image": "/images/projects/cafe-website.webp",
     "description": "Contemporary café site with interactive menu, featured specials, photo gallery, and contact/ordering CTA; mobile-first and demo-ready.",
     "liveUrl": "https://coffee-24mm.vercel.app/",
     "githubUrl": "https://github.com/Aliyank001/Coffee-frontend.git",

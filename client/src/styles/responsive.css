@@ -494,3 +494,6 @@ video {
 @media (max-width: 350px) {
   .footer-wordmark { font-size: 29px; }
 }
+
+/* Keep mobile portfolio metadata readable against its light folder surface. */
+.work-folder-count,.work-folder-project-label small,.work-folder-foot{color:#5e5c6c!important}

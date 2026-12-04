@@ -1,0 +1,30 @@
+# Symmetric Code
+
+> Symmetric Code is a five-person software development team based in Hyderabad, Pakistan. We build business websites, mobile apps, POS and custom software, AI solutions, and workflow automation.
+
+## Main pages
+- [Home](https://symmetriccode.tech/)
+- [Services](https://symmetriccode.tech/services)
+- [Industries and solutions](https://symmetriccode.tech/solutions)
+- [Selected work](https://symmetriccode.tech/work)
+- [Pricing approach](https://symmetriccode.tech/pricing)
+- [About the team](https://symmetriccode.tech/about)
+- [Insights](https://symmetriccode.tech/insights)
+- [Contact](https://symmetriccode.tech/contact)
+- [XML sitemap](https://symmetriccode.tech/sitemap.xml)
+
+## Services
+- [Website development](https://symmetriccode.tech/services/web-development)
+- [App development](https://symmetriccode.tech/services/app-development)
+- [POS and custom software](https://symmetriccode.tech/services/pos-custom-software)
+- [AI solutions](https://symmetriccode.tech/services/ai-solutions)
+- [Business automation](https://symmetriccode.tech/services/business-automation)
+
+## Industry solutions
+- [Clinic websites and software](https://symmetriccode.tech/solutions/clinics)
+- [Real estate software](https://symmetriccode.tech/solutions/real-estate)
+- [Construction software](https://symmetriccode.tech/solutions/construction)
+- [Home service software](https://symmetriccode.tech/solutions/home-services)
+
+## Guides
+- [Business software and custom development insights](https://symmetriccode.tech/insights)

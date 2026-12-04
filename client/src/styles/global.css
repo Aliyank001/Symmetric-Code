@@ -233,3 +233,14 @@ button:focus-visible,.nav-cta:focus-visible,.mobile-cta:focus-visible,.round-arr
 @keyframes homeHighlightLoop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:760px){.home-highlight-desktop{display:none}.home-highlight-mobile{display:block}.home-highlight-mobile .home-highlight-card{width:100%;min-height:260px;padding:24px 22px}.home-highlight-mobile .home-highlight-card h3{font-size:25px;margin-top:20px}.home-highlight-mobile .home-highlight-card p{font-size:14px}.home-highlight-focus{padding-top:18px}}
 @media(prefers-reduced-motion:reduce){.home-highlight-track{animation:none}}
+
+/* Audit fixes: keep small text legible on the light surfaces and disable cloned carousel controls. */
+:root{--muted:#5e5c6c}
+.brand-light,.hero-footnote,.hero-bottom,.eyebrow,.breadcrumbs,.service-number,.service-outcomes>div>span,.services-intro>p,.service-row p,.process-grid article>span,.footer-main>div:first-child>p,.footer-bottom,.inner-hero>p,.service-detail-list p,.about-note p,.team-section .section-heading>p,.team-grid p,.faq-list article>p,.contact-direct>span,.contact-faq p,.article-row p,.article-excerpt,.back-link,.assistant-panel>small,.service-hero>p,.service-fit>p,.pricing-factors>div:first-child>p,.solution-card p,.home-highlight-card>.eyebrow,.home-highlight-controls>span{color:#5e5c6c}
+.services-intro h2 em,.inner-hero h1 em,.section-heading h2 em,.service-hero h1 em,.service-fit h2 em{color:#6b5c86}
+.contact-form::before,.contact-form .optional,.contact-form input::placeholder,.contact-form textarea::placeholder,.form-privacy,.profile-facts span,.team-card-front>i,.legal-effective-date{color:#625f72}
+.hero h1 span{color:#71668c}
+.cta-band .eyebrow,.cta-band h2 em{color:#d8c7ff}
+.home-highlight-group[aria-hidden="true"]{pointer-events:none}
+.floating-chip,.window-top>b,.clinic-ui small,.field-ui small,.pos-ui small,.chart-head small,.schedule-title small,.concept-note,.service-number,.filter-row button,.team-portrait i,.contact-direct>span,.intro-kicker,.intro-caption,.about-logo-front small,.about-logo-back small,.contact-verification .eyebrow{color:#5e5c6c}
+.property-filter{color:#55564f}
