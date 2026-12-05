@@ -22,12 +22,20 @@ function Header({introActive=false}) {
   const [open, setOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState(null);
   const [portalReady, setPortalReady] = useState(false);
+  const location = useLocation();
   const nav = [
     { label: 'Services', href: '/services', children: services.map(item => [item.title, `/services/${item.slug}`]) },
     { label: 'Industries', href: '/solutions', children: solutions.map(item => [item.label, `/solutions/${item.slug}`]) },
     { label: 'Work', href: '/work' }, ['Pricing', '/pricing'], ['About', '/about'], ['Insights', '/insights'],
   ].map(item => Array.isArray(item) ? { label: item[0], href: item[1] } : item);
   const closeMenu = () => { setOpen(false); setOpenGroup(null); };
+  const handleBrandClick = event => {
+    closeMenu();
+    if (location.pathname === '/') {
+      event.preventDefault();
+      window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+  };
   useEffect(() => setPortalReady(true), []);
   useEffect(() => {
     if (!open) return undefined;
@@ -60,7 +68,7 @@ function Header({introActive=false}) {
     };
   }, [open]);
   return <><header className={open ? 'site-header menu-open' : 'site-header'}><div className="nav-shell">
-    <Link to="/" className="brand" onClick={closeMenu}><span className="brand-mark"><img src="/images/symmetric-code-mark-192.png" alt="" /></span><motion.span layoutId="symmetric-code-wordmark" className="brand-name" style={{opacity:introActive?0:1}} transition={{layout:{type:'spring',stiffness:115,damping:25,mass:1},opacity:{duration:.25,delay:.45}}}>SYMMETRIC CODE</motion.span></Link>
+    <Link to="/" className="brand" onClick={handleBrandClick}><span className="brand-mark"><img src="/images/symmetric-code-mark-192.png" alt="" /></span><motion.span layoutId="symmetric-code-wordmark" className="brand-name" style={{opacity:introActive?0:1}} transition={{layout:{type:'spring',stiffness:115,damping:25,mass:1},opacity:{duration:.25,delay:.45}}}>SYMMETRIC CODE</motion.span></Link>
     <nav className={open ? 'nav-links open' : 'nav-links'}>{nav.map(({label,href,children})=><div className={children?'nav-entry has-mobile-dropdown':'nav-entry'} key={href}>
       <NavLink className="desktop-nav-item" to={href} onClick={closeMenu}>{label}</NavLink>
       {children&&<div className="mobile-nav-group"><div className="mobile-nav-group-heading"><NavLink to={href} onClick={closeMenu}>{label}</NavLink><button type="button" aria-label={`${openGroup===href?'Collapse':'Expand'} ${label}`} aria-expanded={openGroup===href} onClick={()=>setOpenGroup(current=>current===href?null:href)}><ChevronDown size={17}/></button></div><AnimatePresence initial={false}>{openGroup===href&&<motion.div className="mobile-nav-submenu" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.22,ease:[.22,1,.36,1]}}>{children.map(([child,childHref])=><NavLink key={childHref} to={childHref} onClick={closeMenu}>{child}<ArrowUpRight size={13}/></NavLink>)}</motion.div>}</AnimatePresence></div>}
@@ -70,8 +78,39 @@ function Header({introActive=false}) {
   </div></header>{portalReady&&createPortal(<AnimatePresence>{open&&<motion.button type="button" className="nav-backdrop" aria-label="Close navigation" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.2}} onClick={closeMenu}/>}</AnimatePresence>,document.body)}</>;
 }
 
+function SocialIcon({ network }) {
+  if (network === 'instagram') return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>;
+  if (network === 'facebook') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.7V13h2.7v8h3.2Z" fill="currentColor" stroke="none"/></svg>;
+  if (network === 'linkedin') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9v9M6.5 6.5v.1M10.5 18v-9h3v1.4c.6-1 1.5-1.6 2.7-1.6 2.2 0 3.3 1.4 3.3 4V18h-3v-4.7c0-1.3-.4-2-1.5-2s-1.6.8-1.6 2V18h-2.9Z"/><circle cx="6.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>;
+  if (network === 'github') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19.5c-4.5 1.4-4.5-2.3-6.3-2.8M14.8 21v-3.5c0-1 .1-1.4-.5-2 3.1-.3 6.4-1.5 6.4-6.8a5.3 5.3 0 0 0-1.4-3.7 4.9 4.9 0 0 0-.1-3.7s-1.2-.4-4 1.5a13.8 13.8 0 0 0-7.2 0C5.2.9 4 1.3 4 1.3a4.9 4.9 0 0 0-.1 3.7 5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.3 6.5 6.4 6.8-.6.6-.6 1.2-.6 2V21"/></svg>;
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 3c.3 2.2 1.5 3.5 3.7 3.7v3.2a9 9 0 0 1-3.7-1.1v6.5a5.7 5.7 0 1 1-5-5.7v3.3a2.5 2.5 0 1 0 1.8 2.4V3h3.2Z" fill="currentColor" stroke="none"/></svg>;
+}
+
+const companySocials = [
+  { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/symmetric_code/' },
+  { network: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@symmetriccode' },
+  { network: 'facebook', label: 'Profile', ariaLabel: 'Facebook profile', href: 'https://www.facebook.com/share/1EBaqnxwpr/' },
+  { network: 'facebook', label: 'Page', ariaLabel: 'Facebook page', href: 'https://www.facebook.com/share/1FeqhHXqVw/' },
+];
+
 function Footer() {
-  return <footer className="footer"><div className="footer-main"><div><Link to="/" className="brand footer-brand"><span className="brand-mark"><img src="/images/symmetric-code-mark-192.png" alt="" /></span><span className="brand-name">SYMMETRIC CODE</span></Link><p>Thoughtful software for businesses ready to move forward.</p></div><div className="footer-links"><div><span className="eyebrow">EXPLORE</span><Link to="/services">Services</Link><Link to="/solutions">Industries</Link><Link to="/work">Selected work</Link><Link to="/pricing">Pricing approach</Link><Link to="/about">About us</Link><Link to="/insights">Insights</Link></div><div><span className="eyebrow">SAY HELLO</span><a href="mailto:symmetriccode01@gmail.com">symmetriccode01@gmail.com</a><a href="tel:+923083504631">+92 308 3504631</a><Link to="/contact">Book a conversation <ArrowUpRight size={14}/></Link></div><div><span className="eyebrow">POLICIES</span><Link to="/legal/terms">Terms & conditions</Link><Link to="/legal/privacy">Privacy policy</Link><Link to="/legal/cookies">Cookie policy</Link><Link to="/legal/service-agreement">Service agreement</Link><Link to="/legal/disclaimer">Disclaimer</Link></div></div></div><div className="footer-wordmark" aria-hidden="true">SYMMETRIC CODE</div><div className="footer-bottom"><span>© {new Date().getFullYear()} Symmetric Code</span><span>Made with care <span className="status-dot"/> Open to international projects</span></div></footer>;
+  return <footer className="footer">
+    <div className="footer-main">
+      <div>
+        <Link to="/" className="brand footer-brand"><span className="brand-mark"><img src="/images/symmetric-code-mark-192.png" alt="" /></span><span className="brand-name">SYMMETRIC CODE</span></Link>
+        <p>Thoughtful software for businesses ready to move forward.</p>
+      </div>
+      <div className="footer-links">
+        <div><span className="eyebrow">EXPLORE</span><Link to="/services">Services</Link><Link to="/solutions">Industries</Link><Link to="/work">Selected work</Link><Link to="/pricing">Pricing approach</Link><Link to="/about">About us</Link><Link to="/insights">Insights</Link></div>
+        <div><span className="eyebrow">SAY HELLO</span><a href="mailto:symmetriccode01@gmail.com">symmetriccode01@gmail.com</a><a href="tel:+923083504631">+92 308 3504631</a><Link to="/contact">Book a conversation <ArrowUpRight size={14}/></Link>
+          <div className="footer-socials" aria-label="Symmetric Code social links">{companySocials.map(({ network, label, ariaLabel, href }) => <a key={href} className="footer-social-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel || label} title={ariaLabel || label}><SocialIcon network={network}/><span>{label}</span></a>)}</div>
+        </div>
+        <div><span className="eyebrow">POLICIES</span><Link to="/legal/terms">Terms & conditions</Link><Link to="/legal/privacy">Privacy policy</Link><Link to="/legal/cookies">Cookie policy</Link><Link to="/legal/service-agreement">Service agreement</Link><Link to="/legal/disclaimer">Disclaimer</Link></div>
+      </div>
+    </div>
+    <div className="footer-wordmark" aria-hidden="true">SYMMETRIC CODE</div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} Symmetric Code</span><span>Made with care <span className="status-dot"/> Open to international projects</span></div>
+  </footer>;
 }
 
 function ProjectVisual({ project }) {
@@ -340,7 +379,7 @@ function ArticlePage(){
 function getAssistantAnswer(input){const q=input.toLowerCase();if(/price|pricing|cost|budget|quote|fee/.test(q))return 'Project pricing is custom. We first discuss scope, features, integrations and timeline, then send a written proposal with the project fee and payment milestones.';if(/portfolio|project|live site|demo|github|source code|work examples/.test(q))return 'The Work page contains seven selected projects, from the Client Requirement portal through the Gym website. Each card links to its live version, and to GitHub where a source link was provided.';if(/blog|article|insight|post/.test(q))return 'The Insights page has practical guides to business websites, mobile apps, POS software, AI solutions, workflow automation and custom software.';if(/terms|privacy|cookie|agreement|legal/.test(q))return 'The footer includes the Website Terms, Privacy Policy, Cookie & Tracking Notice, Website Disclaimer and Project Terms Overview. Project-specific scope and commercial terms are set out in each signed proposal or statement of work.';if(/industry|industries|clinic|real estate|construction|home service|retail|business|who do you work/.test(q))return faqs[1].a;if(/service|build|develop|website|web app|mobile|app|pos|software|automat|ai/.test(q))return faqs[0].a;if(/process|start|begin|how.*work|timeline|steps/.test(q))return faqs[2].a;if(/call|contact|email|phone|whatsapp|book|talk|reach/.test(q))return faqs[3].a;if(/team|member|people|company|symmetric|who are/.test(q))return faqs[4].a;return 'I don’t have that detail in my website FAQs yet. Send us a message at symmetriccode01@gmail.com or request a call, and our team can help.'}
 function StaticAssistant(){const [open,setOpen]=useState(false);const [query,setQuery]=useState('');const [answer,setAnswer]=useState('');const suggestions=['What services do you offer?','Who do you work with?','How can I book a call?'];function ask(text){setQuery(text);setAnswer(getAssistantAnswer(text))}function submit(e){e.preventDefault();if(query.trim())ask(query)}return <div className="assistant-wrap"><AnimatePresence>{open&&<motion.div className="assistant-panel" initial={{opacity:0,y:15,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:15}}><header><div><span className="assistant-live"/> Symmetric Code assistant</div><button onClick={()=>setOpen(false)} aria-label="Close assistant"><X size={17}/></button></header><div className="assistant-messages"><div className="assistant-bubble">Hi! I can answer questions about Symmetric Code, our services, industries, projects, pricing approach and policies.</div>{answer&&<><div className="user-bubble">{query}</div><div className="assistant-bubble">{answer}</div></>}<div className="assistant-suggestions">{suggestions.map(s=><button key={s} onClick={()=>ask(s)}>{s}<ArrowUpRight size={13}/></button>)}</div></div><form onSubmit={submit}><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ask about our website…" maxLength={300} aria-label="Ask a question about Symmetric Code"/><button aria-label="Send question"><Send size={16}/></button></form><small>Answers use information published on this website.</small></motion.div>}</AnimatePresence><button className="assistant-launch" onClick={()=>setOpen(!open)} aria-label="Open website FAQ assistant">{open?<X size={22}/>:<MessageCircle size={22}/>}<span>Ask us</span></button></div>}
 
-function TeamProfilePage(){return <><SEO title="Aaliyan — CEO & Founder" path="/team/aaliyan" description="Meet Aaliyan, CEO and Founder of Symmetric Code and Backend Developer."/><main className="inner-page team-profile-page"><nav className="breadcrumbs"><Link to="/">Home</Link><ChevronRight size={13}/><Link to="/about">About</Link><ChevronRight size={13}/><span>Aaliyan</span></nav><section className="service-hero profile-hero"><span className="eyebrow">TEAM PROFILE / 01</span><h1>AALIYAN</h1><p>CEO & Founder at Symmetric Code, focused on backend development and building reliable foundations for business software.</p><div className="profile-facts"><div><span>POSITION</span><strong>CEO & Founder</strong></div><div><span>ROLE</span><strong>Backend Developer</strong></div><div><span>QUALIFICATION</span><strong>Software Engineer</strong></div></div><a className="button button-dark" href="https://www.aaliyankhan.me" target="_blank" rel="noreferrer">Visit portfolio <ArrowUpRight size={16}/></a></section></main><Footer/><StaticAssistant/></>}
+function TeamProfilePage(){const links=[{label:'LinkedIn',network:'linkedin',href:'https://www.linkedin.com/in/aliyan-khan-4595a7252/'},{label:'GitHub',network:'github',href:'https://github.com/Aliyank001'},{label:'Email',href:'mailto:aliyanbc7@gmail.com'}];return <><SEO title="Aaliyan — CEO & Founder" path="/team/aaliyan" description="Meet Aaliyan, CEO and Founder of Symmetric Code and Backend Developer."/><main className="inner-page team-profile-page"><nav className="breadcrumbs"><Link to="/">Home</Link><ChevronRight size={13}/><Link to="/about">About</Link><ChevronRight size={13}/><span>Aaliyan</span></nav><section className="service-hero profile-hero"><span className="eyebrow">TEAM PROFILE / 01</span><h1>AALIYAN</h1><p>CEO & Founder at Symmetric Code, focused on backend development and building reliable foundations for business software.</p><div className="profile-facts"><div><span>POSITION</span><strong>CEO & Founder</strong></div><div><span>ROLE</span><strong>Backend Developer</strong></div><div><span>QUALIFICATION</span><strong>Software Engineer</strong></div></div><div className="profile-actions"><a className="button button-dark" href="https://www.aaliyankhan.me" target="_blank" rel="noopener noreferrer">Visit portfolio <ArrowUpRight size={16}/></a><div className="profile-socials" aria-label="Aaliyan contact and profile links">{links.map(({label,network,href})=><a key={label} href={href} aria-label={label} title={label} target={href.startsWith('mailto:')?undefined:'_blank'} rel={href.startsWith('mailto:')?undefined:'noopener noreferrer'}>{network&&<SocialIcon network={network}/>}<span>{label==='Email'?'Email':label}</span></a>)}</div></div></section></main><Footer/><StaticAssistant/></>}
 
 function NotFound(){return <><SEO title="Page not found" noindex/><main className="inner-page not-found"><span className="eyebrow">404 / PAGE NOT FOUND</span><h1>Looks like this<br/><em>page moved.</em></h1><Link className="button button-dark" to="/">Back to home <ArrowRight size={16}/></Link></main><Footer/></>}
 
