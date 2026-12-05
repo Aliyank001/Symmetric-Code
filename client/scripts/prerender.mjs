@@ -17,7 +17,7 @@ try {
   const { render, prerenderRoutes } = await vite.ssrLoadModule('/src/entry-server.jsx');
   const template = await readFile(join(outputRoot, 'index.html'), 'utf8');
 
-  for (const route of prerenderRoutes) {
+  const renderPage = route => {
     const { appHtml, helmet } = render(route);
     const metadata = [
       helmet.title.toString(), helmet.meta.toString(), helmet.link.toString(), helmet.script.toString(),
@@ -27,11 +27,19 @@ try {
       .replace(/\s*<meta name="description"[^>]*\/>/, '')
       .replace('</head>', `    ${metadata}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root" data-prerendered="true">${appHtml}</div>`);
-    const pagePath = route === '/' ? outputRoot : join(outputRoot, route.slice(1));
-    await mkdir(pagePath, { recursive: true });
-    await writeFile(join(pagePath, 'index.html'), html, 'utf8');
+    return html;
+  };
+
+  for (const route of prerenderRoutes) {
+    const html = renderPage(route);
+    const pagePath = route === '/'
+      ? join(outputRoot, 'index.html')
+      : join(outputRoot, `${route.replace(/^\/+|\/+$/g, '')}.html`);
+    await mkdir(dirname(pagePath), { recursive: true });
+    await writeFile(pagePath, html, 'utf8');
   }
 
+  await writeFile(join(outputRoot, '404.html'), renderPage('/__not-found__'), 'utf8');
   process.stdout.write(`Prerendered ${prerenderRoutes.length} routes.\n`);
 } finally {
   await vite.close();
