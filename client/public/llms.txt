@@ -1,6 +1,6 @@
 # Symmetric Code
 
-> Symmetric Code is a five-person software development team based in Hyderabad, Pakistan. We build business websites, mobile apps, POS and custom software, AI solutions, and workflow automation.
+> Symmetric Code is a five-person software development team based in Hyderabad, Sindh, Pakistan. We build business websites, mobile apps, POS and custom software, AI solutions, and workflow automation for local and international businesses.
 
 ## Main pages
 - [Home](https://symmetriccode.tech/)

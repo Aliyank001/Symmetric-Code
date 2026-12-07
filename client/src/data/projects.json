@@ -2,7 +2,7 @@
   {
     "id": "client-requirement",
     "title": "Client Requirement Website",
-    "image": "/images/projects/client-requirement.webp",
+    "image": "/images/projects/covers/client-project-portal.jpg",
     "description": "Client Requirements Portal guides clients through a step-by-step form to define their website requirements. Clients can review their answers, download a PDF project brief, and share it via email or WhatsApp.",
     "liveUrl": "https://clientrequirement.consulting/",
     "githubUrl": "https://github.com/Aliyank001/symmetric-code-portal.git",
@@ -13,7 +13,7 @@
   {
     "id": "skin-laser-clinic",
     "title": "Skin & Laser Clinic Website",
-    "image": "/images/projects/skin-laser-clinic.webp",
+    "image": "/images/projects/covers/zahra-clinic-cover.jpg",
     "description": "Custom website for Dr. Hina's skin & laser clinic with appointment booking, service pages, image gallery, and responsive, SEO-friendly design.",
     "liveUrl": "https://www.zahraskinlaserclinicbydrhina.com/",
     "githubUrl": null,
@@ -24,7 +24,7 @@
   {
     "id": "cafe",
     "title": "Café Website",
-    "image": "/images/projects/cafe-website.webp",
+    "image": "/images/projects/covers/cafe-aroma-cover.jpg",
     "description": "Contemporary café site with interactive menu, featured specials, photo gallery, and contact/ordering CTA; mobile-first and demo-ready.",
     "liveUrl": "https://coffee-24mm.vercel.app/",
     "githubUrl": "https://github.com/Aliyank001/Coffee-frontend.git",
@@ -35,7 +35,7 @@
   {
     "id": "hair-transplant",
     "title": "Hair Transplant Website",
-    "image": "/images/projects/hair-transplant.webp",
+    "image": "/images/projects/covers/hair-transplant-cover.jpg",
     "description": "Clinic-focused hair transplant website showcasing procedures, before/after gallery, team bios, and an easy contact form; responsive demo.",
     "liveUrl": "https://aliyank001.github.io/hair-transplant-frontend/",
     "githubUrl": "https://github.com/Aliyank001/hair-transplant-frontend.git",
@@ -46,7 +46,7 @@
   {
     "id": "home-decor",
     "title": "Home Décor Website",
-    "image": "/images/projects/home-decor.webp",
+    "image": "/images/projects/covers/home-decor-cover.jpg",
     "description": "Home décor showcase with seven designed pages, product highlights, smooth animations, and responsive layouts for seamless browsing.",
     "liveUrl": "https://aliyank001.github.io/Home-decore-website/",
     "githubUrl": "https://github.com/Aliyank001/Home-decore-website.git",
@@ -57,7 +57,7 @@
   {
     "id": "real-estate",
     "title": "Real Estate Website",
-    "image": "/images/projects/real-estate.webp",
+    "image": "/images/projects/covers/real-estate-cover.jpg",
     "description": "Real estate demo tailored for the Gulf market with property listings, advanced search UI, high-end visuals, and lead-capture features.",
     "liveUrl": "https://aliyank001.github.io/Real-State-website-frontend-/",
     "githubUrl": "https://github.com/Aliyank001/Real-State-website-frontend-.git",
@@ -68,7 +68,7 @@
   {
     "id": "gym",
     "title": "Gym Website",
-    "image": "/images/projects/gym-website.webp",
+    "image": "/images/projects/covers/gym-cover.jpg",
     "description": "Fitness studio site showcasing programs, trainer profiles, class schedules, and membership call-to-actions.",
     "liveUrl": "https://aliyank001.github.io/gym-website-frontend/",
     "githubUrl": "https://github.com/Aliyank001/gym-website-frontend.git",

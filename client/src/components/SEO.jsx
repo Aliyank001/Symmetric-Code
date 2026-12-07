@@ -1,7 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 
 export default function SEO({ title, description, path = '', image = '/images/symmetric-code-logo-transparent.png', faqItems = [], serviceData = null, articleData = null, noindex = false }) {
-  const fullTitle = title ? `${title} | Symmetric Code` : 'Symmetric Code — Software built around your business';
+  const fullTitle = title
+    ? (title.startsWith('Symmetric Code') ? title : `${title} | Symmetric Code`)
+    : 'Symmetric Code — Software built around your business';
   const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://symmetriccode.tech').replace(/\/+$/, '');
   const canonical = `${siteUrl}${path}`;
   const shareImage = new URL(image, `${siteUrl}/`).href;
@@ -19,7 +21,7 @@ export default function SEO({ title, description, path = '', image = '/images/sy
       addressRegion: 'Sindh',
       addressCountry: 'PK',
     },
-    areaServed: ['Pakistan', 'United States', 'United Arab Emirates', 'United Kingdom', 'Qatar', 'Saudi Arabia', 'Oman'],
+    areaServed: ['Hyderabad, Sindh, Pakistan', 'Pakistan', 'United States', 'United Arab Emirates', 'United Kingdom', 'Qatar', 'Saudi Arabia', 'Oman'],
   };
   const website = {
     '@context': 'https://schema.org',
