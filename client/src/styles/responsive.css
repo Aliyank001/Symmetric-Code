@@ -539,6 +539,9 @@ video {
 .estimator-pages-input input { min-width: 0; height: 42px; padding: 0 12px; border: 1px solid #d9dad3; border-radius: 10px; background: rgba(255,255,255,.75); color: var(--ink); font-size: 14px; }
 .estimator-pages-input input:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
 .estimator-pages-input small { grid-column: 1 / -1; color: #777a72; font-size: 9px; }
+.estimator-page-type { display: grid; gap: 7px; max-width: 390px; margin: -5px 0 16px; color: #50534d; font-size: 10px; }
+.estimator-page-type select { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid #d9dad3; border-radius: 10px; background: rgba(255,255,255,.75); color: var(--ink); font-size: 11px; }
+.estimator-page-type select:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
 .estimator-result-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .estimator-currency-toggle { display: flex; gap: 3px; width: fit-content; margin: 0; padding: 3px; border: 1px solid #dedfd8; border-radius: 999px; background: rgba(255,255,255,.58); }
 .estimator-currency-toggle button { position: relative; min-width: 54px; padding: 7px 11px; border: 0; border-radius: 999px; background: transparent; color: #666960; font: 10px var(--mono); cursor: pointer; }
