@@ -217,21 +217,21 @@ export default function ProjectEstimator() {
             <b>{budgetState === 'below' ? 'This scope may exceed your budget.' : budgetState === 'overlap' ? 'Your budget overlaps this estimate.' : 'Your budget covers this planning range.'}</b>
             <p>{budgetState === 'below' ? 'Consider starting with the core workflow and adding other features in a later phase.' : budgetState === 'overlap' ? 'A focused first release may fit. We can help prioritise what to build now.' : 'A final scope and written proposal will confirm the project cost.'}</p>
           </div>}
-          <Link className="button button-dark estimator-cta" to={inquiryUrl}>Discuss this estimate <ArrowUpRight size={16} /></Link>
+          <a className="button button-dark estimator-cta" href={inquiryUrl}>Discuss this estimate <ArrowUpRight size={16} /></a>
           <small className="estimator-disclaimer">Indicative {currency === 'USD' ? 'international freelance' : 'Pakistan-market'} pricing for planning only. Your final quote depends on confirmed scope, integrations and delivery needs.</small>
         </aside>
       </section>
 
       <section className="estimator-notes">
         <div><span className="eyebrow">HOW TO READ THIS</span><h2>A starting point,<br /><em>not a surprise invoice.</em></h2></div>
-        <div className="estimator-note-copy"><p>PKR estimates follow the local freelancer guide: website PKR 30,000–40,000 / 40,000–60,000 / 60,000–300,000; mobile app 80,000–150,000 / 150,000–300,000 / 300,000–800,000; POS 50,000–90,000 / 70,000–150,000 / 150,000–350,000; automation 20,000–40,000 / 40,000–100,000 / 100,000–400,000. USD follows your separate international freelancer guide—not a conversion. All are suggested planning ranges, not fixed quotes or audited averages.</p><p>Website base estimates include up to five pages; additional page rates depend on page type. Hosting, domain renewals, hardware, paid APIs, messaging and payment fees, app-store charges, taxes and third-party subscriptions are separate.</p><Link to="/pricing" className="text-link">How our project pricing works <ArrowRight size={15} /></Link></div>
+        <div className="estimator-note-copy"><p><b>Pakistan (PKR):</b> website PKR 30,000–40,000 / 40,000–60,000 / 60,000–300,000; mobile app PKR 80,000–150,000 / 150,000–300,000 / 300,000–800,000; POS PKR 50,000–90,000 / 70,000–150,000 / 150,000–350,000; automation PKR 20,000–40,000 / 40,000–100,000 / 100,000–400,000.</p><p><b>International (USD):</b> website $100–250 / $300–800 / $1,000–3,000; mobile app $300–600 / $800–2,000 / $2,500–7,000; POS $400–800 / $1,000–2,500 / $3,000–8,000; automation $100–300 / $400–1,000 / $1,500–5,000. USD uses a separate international rate guide; it is not converted from PKR. Both sets are planning ranges, not fixed quotes or audited market averages.</p><p>Website base estimates include up to five pages. Additional pages are priced by type using the selected market’s rates. Hosting, domain renewals, hardware, paid APIs, messaging and payment fees, app-store charges, taxes and third-party subscriptions are separate.</p><Link to="/pricing" className="text-link">How our project pricing works <ArrowRight size={15} /></Link></div>
       </section>
 
       <section className="estimator-faq">
         <div><span className="eyebrow">COMMON QUESTIONS</span><h2>Before you<br /><em>set a budget.</em></h2></div>
         <div className="estimator-faq-list">{faqs.map((item, index) => <details key={item.q} open={index === 0}><summary>{item.q}<ChevronDown size={16} /></summary><p>{item.a}</p></details>)}</div>
       </section>
-      <section className="estimator-next-step"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Turn a rough range<br /><em>into a clear scope.</em></h2><p>Share your estimate and we’ll help you decide what belongs in the first release.</p></div><Link className="button button-dark" to={inquiryUrl}>Plan the next step <ArrowUpRight size={16} /></Link></section>
+      <section className="estimator-next-step"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Turn a rough range<br /><em>into a clear scope.</em></h2><p>Share your estimate and we’ll help you decide what belongs in the first release.</p></div><a className="button button-dark" href={inquiryUrl}>Plan the next step <ArrowUpRight size={16} /></a></section>
     </main>
   </>;
 }
