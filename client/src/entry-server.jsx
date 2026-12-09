@@ -11,7 +11,7 @@ import { solutions } from './data/solutions.js';
 export const prerenderRoutes = [
   '/', '/services', ...services.map(service => `/services/${service.slug}`),
   '/solutions', ...solutions.map(solution => `/solutions/${solution.slug}`),
-  '/work', '/pricing', '/about', '/team/aaliyan', '/contact', '/insights',
+  '/work', '/pricing', '/project-estimator', '/about', '/team/aaliyan', '/contact', '/insights',
   ...blogPosts.map(post => `/insights/${post.slug}`),
   ...legalDocs.map(document => `/legal/${document.slug}`),
 ];

@@ -497,3 +497,112 @@ video {
 
 /* Keep mobile portfolio metadata readable against its light folder surface. */
 .work-folder-count,.work-folder-project-label small,.work-folder-foot{color:#5e5c6c!important}
+
+/* Project budget estimator */
+.estimator-hero { padding-bottom: 46px; }
+.estimator-hero > p { max-width: 680px; }
+.estimator-proof { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; color: #676b62; font: 10px var(--mono); letter-spacing: .035em; }
+.estimator-proof span { display: inline-flex; align-items: center; gap: 8px; }
+.estimator-proof i { width: 7px; height: 7px; border-radius: 50%; background: #6f4ccf; box-shadow: 0 0 0 4px rgba(111,76,207,.1); }
+.estimator-layout { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(360px,.88fr); align-items: start; gap: clamp(32px,5vw,76px); padding: 58px 0 86px; }
+.estimator-controls { min-width: 0; }
+.estimator-step { min-width: 0; margin: 0; padding: 0 0 28px; border: 0; border-bottom: 1px solid var(--line); }
+.estimator-step + .estimator-step { padding-top: 28px; }
+.estimator-step legend { width: 100%; display: grid; gap: 8px; margin-bottom: 16px; padding: 0; }
+.estimator-step legend > span { color: #777a72; font: 9px var(--mono); letter-spacing: .12em; }
+.estimator-step legend > strong { font-size: 19px; letter-spacing: -.045em; font-weight: 650; }
+.estimator-step legend > small { color: #777a72; font-size: 11px; }
+.estimator-type-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.estimator-type-grid button { min-height: 57px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #dedfd8; border-radius: 12px; background: rgba(255,255,255,.56); color: #51544e; text-align: left; font-size: 12px; transition: border-color .2s, background .2s, transform .2s; }
+.estimator-type-grid button:hover { transform: translateY(-1px); border-color: #a89ad2; }
+.estimator-type-grid button.is-selected { border-color: #8064ca; background: #f0ecfb; color: #31254d; box-shadow: inset 0 0 0 1px rgba(128,100,202,.13); }
+.estimator-scope-list { display: grid; gap: 8px; }
+.estimator-scope-list button { min-height: 59px; display: flex; justify-content: space-between; align-items: center; gap: 15px; width: 100%; padding: 10px 13px; border: 1px solid #dedfd8; border-radius: 12px; background: rgba(255,255,255,.56); text-align: left; color: #343630; }
+.estimator-scope-list button.is-selected { border-color: #8064ca; background: #f0ecfb; }
+.estimator-scope-list button > span { display: grid; gap: 4px; }
+.estimator-scope-list b { font-size: 12px; }
+.estimator-scope-list small { color: #777a72; font-size: 10px; }
+.estimator-scope-list i { width: 23px; height: 23px; flex: 0 0 23px; display: grid; place-items: center; border: 1px solid #d7d8d1; border-radius: 50%; color: #fff; }
+.estimator-scope-list .is-selected i { border-color: #7053c9; background: #7053c9; }
+.estimator-feature-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.estimator-feature-list label { position: relative; min-height: 51px; display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid #dedfd8; border-radius: 11px; background: rgba(255,255,255,.52); color: #50534d; font-size: 10px; line-height: 1.45; cursor: pointer; }
+.estimator-feature-list input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.estimator-feature-list label > i { width: 18px; height: 18px; flex: 0 0 18px; display: grid; place-items: center; border: 1px solid #c9cbc3; border-radius: 5px; color: transparent; }
+.estimator-feature-list input:checked + span + i { color: white; border-color: #7053c9; background: #7053c9; }
+.estimator-feature-list input:focus-visible + span + i { outline: 2px solid #6f4ccf; outline-offset: 3px; }
+.estimator-feature-list label:has(input:checked) { border-color: #b6a9db; background: #f3f0fb; }
+.estimator-budget-input { max-width: 340px; height: 49px; display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid #d9dad3; border-radius: 11px; background: rgba(255,255,255,.75); }
+.estimator-budget-input span { color: #73766e; font: 10px var(--mono); }
+.estimator-budget-input input { min-width: 0; flex: 1; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; }
+.estimator-budget-input:focus-within { border-color: #8c73cf; box-shadow: 0 0 0 3px rgba(111,76,207,.1); }
+.estimator-pages-input { display: grid; grid-template-columns: minmax(120px,1fr) minmax(90px,120px); align-items: center; gap: 7px 14px; max-width: 390px; margin: 0 0 16px; color: #50534d; font-size: 11px; }
+.estimator-pages-input input { min-width: 0; height: 42px; padding: 0 12px; border: 1px solid #d9dad3; border-radius: 10px; background: rgba(255,255,255,.75); color: var(--ink); font-size: 14px; }
+.estimator-pages-input input:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
+.estimator-pages-input small { grid-column: 1 / -1; color: #777a72; font-size: 9px; }
+.estimator-result-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.estimator-currency-toggle { display: flex; gap: 3px; width: fit-content; margin: 0; padding: 3px; border: 1px solid #dedfd8; border-radius: 999px; background: rgba(255,255,255,.58); }
+.estimator-currency-toggle button { position: relative; min-width: 54px; padding: 7px 11px; border: 0; border-radius: 999px; background: transparent; color: #666960; font: 10px var(--mono); cursor: pointer; }
+.estimator-currency-toggle button > span { position: relative; z-index: 1; }
+.estimator-currency-toggle button > i { position: absolute; inset: 0; border-radius: 999px; background: #29243a; }
+.estimator-currency-toggle button.is-selected { color: #fff; }
+.estimator-currency-toggle button:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
+.estimator-result { position: sticky; top: 105px; min-width: 0; padding: clamp(22px,3vw,34px); border: 1px solid rgba(111,76,207,.16); border-radius: 22px; background: linear-gradient(145deg,#fbfaff,#f1eff9 78%,#eeeff8); box-shadow: 0 20px 55px rgba(42,34,73,.08), inset 0 1px rgba(255,255,255,.9); }
+.estimator-result > .eyebrow { color: #6e5a9f; }
+.estimator-result-type { margin: 20px 0 8px; color: #73766e; font-size: 11px; }
+.estimator-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; color: #1b1930; font-size: clamp(22px,2.7vw,34px); line-height: 1.22; letter-spacing: -.075em; }
+.estimator-price span { color: #8d7db4; font-size: .72em; }
+.estimator-caption { display: block; margin-top: 7px; color: #777a72; font-size: 10px; }
+.estimator-rate-note { display: block; margin-top: 6px; color: #777a72; font-size: 9px; }
+.estimator-upkeep { display: grid; gap: 7px; margin-top: 24px; padding: 16px 0; border-top: 1px solid rgba(60,53,82,.12); border-bottom: 1px solid rgba(60,53,82,.12); }
+.estimator-upkeep > span { color: #73766e; font-size: 10px; }
+.estimator-upkeep b { color: #29253a; font-size: 14px; }
+.estimator-upkeep small { max-width: 300px; color: #7e7d82; font-size: 9px; line-height: 1.55; }
+.estimator-budget-status { margin-top: 16px; padding: 13px 14px; border-radius: 11px; color: #3f3a4c; background: #ece8f6; }
+.estimator-budget-status.below { color: #8a3e31; background: #fff0ed; }
+.estimator-budget-status.covers { color: #31573d; background: #edf5e9; }
+.estimator-budget-status b { display: block; font-size: 11px; }
+.estimator-budget-status p { margin: 5px 0 0; font-size: 10px; line-height: 1.55; }
+.estimator-cta { width: 100%; justify-content: space-between; margin-top: 20px; }
+.estimator-disclaimer { display: block; margin-top: 13px; color: #777a72; font-size: 9px; line-height: 1.55; }
+.estimator-notes,.estimator-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; padding: 78px 0; border-top: 1px solid var(--line); }
+.estimator-notes h2,.estimator-faq h2,.estimator-next-step h2 { margin: 17px 0 0; color: #20202e; font-size: clamp(31px,4vw,46px); line-height: 1.04; letter-spacing: -.075em; }
+.estimator-notes h2 em,.estimator-faq h2 em,.estimator-next-step h2 em { color: #7c6aab; font-style: normal; }
+.estimator-note-copy { max-width: 620px; }
+.estimator-note-copy p,.estimator-next-step p { margin: 0 0 14px; color: #6f726b; font-size: 12px; line-height: 1.8; }
+.estimator-note-copy .text-link { display: inline-flex; gap: 8px; margin-top: 6px; }
+.estimator-faq-list { border-top: 1px solid var(--line); }
+.estimator-faq-list details { border-bottom: 1px solid var(--line); }
+.estimator-faq-list summary { min-height: 57px; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; color: #282a26; font-size: 12px; font-weight: 600; list-style: none; }
+.estimator-faq-list summary::-webkit-details-marker { display: none; }
+.estimator-faq-list summary svg { flex: 0 0 auto; color: #797a74; transition: transform .2s; }
+.estimator-faq-list details[open] summary svg { transform: rotate(180deg); }
+.estimator-faq-list details p { max-width: 620px; margin: 0 0 17px; color: #70736c; font-size: 11px; line-height: 1.7; }
+.estimator-next-step { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 47px 0 75px; border-top: 1px solid var(--line); }
+.estimator-next-step > div { max-width: 640px; }
+.estimator-next-step p { margin: 14px 0 0; }
+
+@media (min-width: 901px) and (max-width: 1160px) {
+  .nav-links { gap: 16px; margin-left: 24px; }
+  .nav-links > .nav-entry > .desktop-nav-item { font-size: 11px; }
+  .nav-cta { gap: 8px; padding-inline: 12px; font-size: 11px; }
+}
+
+@media (max-width: 900px) {
+  .estimator-layout { grid-template-columns: minmax(0,1fr) minmax(300px,.82fr); gap: 25px; }
+  .estimator-price { font-size: clamp(22px,3.1vw,30px); }
+}
+
+@media (max-width: 760px) {
+  .estimator-layout { grid-template-columns: 1fr; gap: 24px; padding: 34px 0 55px; }
+  .estimator-result { position: static; grid-row: 1; }
+  .estimator-notes,.estimator-faq { grid-template-columns: 1fr; gap: 25px; padding: 55px 0; }
+  .estimator-next-step { align-items: flex-start; flex-direction: column; padding: 38px 0 55px; }
+}
+
+@media (max-width: 480px) {
+  .estimator-type-grid,.estimator-feature-list { grid-template-columns: 1fr; }
+  .estimator-proof { display: grid; gap: 10px; }
+  .estimator-result { padding: 22px 19px; }
+  .estimator-price { font-size: clamp(21px,6vw,27px); }
+  .estimator-step legend > strong { font-size: 17px; }
+}

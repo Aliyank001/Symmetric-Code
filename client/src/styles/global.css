@@ -3503,6 +3503,35 @@ button {
     margin-top: 25px
 }
 
+.pricing-estimator-callout {
+    display: grid;
+    grid-template-columns: minmax(0,1.08fr) minmax(280px,.92fr);
+    gap: clamp(28px,5vw,70px);
+    align-items: center;
+    margin: 46px 0 18px;
+    padding: clamp(25px,4vw,48px);
+    border: 1px solid rgba(111,76,207,.17);
+    border-radius: 22px;
+    background: linear-gradient(135deg,#f3effd 0%,#fbfaff 58%,#eff1fa 100%);
+}
+
+.pricing-estimator-copy h2 {
+    margin: 16px 0 14px;
+    color: #20202e;
+    font-size: clamp(30px,4vw,43px);
+    line-height: 1.06;
+    letter-spacing: -.07em
+}
+
+.pricing-estimator-copy h2 em { color: #7c6aab; font-style: normal }
+.pricing-estimator-copy p { max-width: 590px; margin: 0 0 13px; color: #6f726b; font-size: 12px; line-height: 1.75 }
+.pricing-estimator-copy .button { margin-top: 12px }
+.pricing-estimator-summary { padding: 21px 23px; border: 1px solid rgba(60,53,82,.11); border-radius: 16px; background: rgba(255,255,255,.62) }
+.pricing-estimator-summary > .eyebrow { display: block; margin-bottom: 8px }
+.pricing-estimator-summary article { display: grid; gap: 5px; padding: 15px 0; border-top: 1px solid rgba(60,53,82,.1) }
+.pricing-estimator-summary article b { color: #29253a; font-size: 12px }
+.pricing-estimator-summary article p { max-width: 360px; margin: 0; color: #777a72; font-size: 10px; line-height: 1.65 }
+
 .legal-draft-notice {
     margin: 33px 0 0;
     border: 1px solid #d7c5ff;
@@ -3613,6 +3642,8 @@ button {
         display: block;
         padding: 57px 0
     }
+
+    .pricing-estimator-callout { grid-template-columns: 1fr; gap: 27px; margin-top: 28px; padding: 24px }
 
     .pricing-factors h2 {
         font-size: 32px

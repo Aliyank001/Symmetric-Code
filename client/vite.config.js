@@ -16,7 +16,7 @@ function seoFiles() {
       const routes = [
         '/', '/services', ...services.map(service => `/services/${service.slug}`),
         '/solutions', ...solutions.map(item => `/solutions/${item.slug}`),
-        '/work', '/pricing', '/about', '/team/aaliyan', '/contact', '/insights',
+        '/work', '/pricing', '/project-estimator', '/about', '/team/aaliyan', '/contact', '/insights',
         ...blogPosts.map(post => `/insights/${post.slug}`),
         ...publishedLegalDocs.map(doc => `/legal/${doc.slug}`),
       ];
