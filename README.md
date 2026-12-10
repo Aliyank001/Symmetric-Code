@@ -26,4 +26,6 @@ The local Express contact API requires SMTP credentials in `server/.env`; never 
 
 The `server/` Express API remains for local development. Production form delivery uses the Cloudflare Pages Function and Resend. Turnstile verification, fixed server-side recipients, request validation, a honeypot, and Resend idempotency keys protect the public form.
 
-The portfolio content is based on the supplied `projects.json`. Confirm public-use permission for client work and set the Resend and Turnstile secrets before launch. Legal pages remain drafts until the effective date and client-specific agreement details are filled and reviewed. No client results or testimonials are invented.
+The portfolio content is based on `client/src/data/projects.json`; confirm public-use permission for client work. The legal pages currently use the published effective date and the Project Terms Overview explains that client-specific scope and fees belong in each accepted proposal or statement of work. Review the legal wording against actual business practices before relying on it as legal advice. Project Highlights describe selected work and are not presented as client testimonials.
+
+`client/public/.well-known/ard.json` is intentionally an empty ARD manifest while Symmetric Code does not publish a callable MCP server, A2A agent or agent skill. Do not list the website's `llms.txt` as a callable agent resource. The build copies the manifest into `dist/.well-known/ard.json`; deploy the current `client/dist` output to update the live endpoint.

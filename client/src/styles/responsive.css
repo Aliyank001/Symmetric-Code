@@ -531,10 +531,6 @@ video {
 .estimator-feature-list input:checked + span + i { color: white; border-color: #7053c9; background: #7053c9; }
 .estimator-feature-list input:focus-visible + span + i { outline: 2px solid #6f4ccf; outline-offset: 3px; }
 .estimator-feature-list label:has(input:checked) { border-color: #b6a9db; background: #f3f0fb; }
-.estimator-budget-input { max-width: 340px; height: 49px; display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid #d9dad3; border-radius: 11px; background: rgba(255,255,255,.75); }
-.estimator-budget-input span { color: #73766e; font: 10px var(--mono); }
-.estimator-budget-input input { min-width: 0; flex: 1; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; }
-.estimator-budget-input:focus-within { border-color: #8c73cf; box-shadow: 0 0 0 3px rgba(111,76,207,.1); }
 .estimator-pages-input { display: grid; grid-template-columns: minmax(120px,1fr) minmax(90px,120px); align-items: center; gap: 7px 14px; max-width: 390px; margin: 0 0 16px; color: #50534d; font-size: 11px; }
 .estimator-pages-input input { min-width: 0; height: 42px; padding: 0 12px; border: 1px solid #d9dad3; border-radius: 10px; background: rgba(255,255,255,.75); color: var(--ink); font-size: 14px; }
 .estimator-pages-input input:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
@@ -542,29 +538,25 @@ video {
 .estimator-page-type { display: grid; gap: 7px; max-width: 390px; margin: -5px 0 16px; color: #50534d; font-size: 10px; }
 .estimator-page-type select { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid #d9dad3; border-radius: 10px; background: rgba(255,255,255,.75); color: var(--ink); font-size: 11px; }
 .estimator-page-type select:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
-.estimator-result-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.estimator-currency-toggle { display: flex; gap: 3px; width: fit-content; margin: 0; padding: 3px; border: 1px solid #dedfd8; border-radius: 999px; background: rgba(255,255,255,.58); }
-.estimator-currency-toggle button { position: relative; min-width: 54px; padding: 7px 11px; border: 0; border-radius: 999px; background: transparent; color: #666960; font: 10px var(--mono); cursor: pointer; }
-.estimator-currency-toggle button > span { position: relative; z-index: 1; }
-.estimator-currency-toggle button > i { position: absolute; inset: 0; border-radius: 999px; background: #29243a; }
-.estimator-currency-toggle button.is-selected { color: #fff; }
-.estimator-currency-toggle button:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
+.estimator-result-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.estimator-market-grid button { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto; justify-content: initial; gap: 4px 10px; }
+.estimator-market-grid button > span { font-weight: 650; }
+.estimator-market-grid button > small { color: #777a72; font-size: 9px; }
+.estimator-market-grid button > svg { grid-column: 2; grid-row: 1 / span 2; }
+.estimator-market-grid button.is-selected > small { color: #625784; }
+.estimator-market-grid button:focus-visible { outline: 2px solid #8064ca; outline-offset: 2px; }
+.estimator-market-label { padding: 6px 9px; border-radius: 999px; color: #5c4b87; background: #eeebf7; font: 8px var(--mono); letter-spacing: .05em; }
 .estimator-result { position: sticky; top: 105px; min-width: 0; padding: clamp(22px,3vw,34px); border: 1px solid rgba(111,76,207,.16); border-radius: 22px; background: linear-gradient(145deg,#fbfaff,#f1eff9 78%,#eeeff8); box-shadow: 0 20px 55px rgba(42,34,73,.08), inset 0 1px rgba(255,255,255,.9); }
 .estimator-result > .eyebrow { color: #6e5a9f; }
 .estimator-result-type { margin: 20px 0 8px; color: #73766e; font-size: 11px; }
 .estimator-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; color: #1b1930; font-size: clamp(22px,2.7vw,34px); line-height: 1.22; letter-spacing: -.075em; }
-.estimator-price span { color: #8d7db4; font-size: .72em; }
-.estimator-caption { display: block; margin-top: 7px; color: #777a72; font-size: 10px; }
-.estimator-rate-note { display: block; margin-top: 6px; color: #777a72; font-size: 9px; }
+.estimator-summary-list { display: grid; gap: 9px; margin: 14px 0 0; padding: 0; list-style: none; color: #55545e; font-size: 11px; line-height: 1.55; }
+.estimator-summary-list li { padding-left: 14px; position: relative; }
+.estimator-summary-list li::before { content: ''; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: #8064ca; }
 .estimator-upkeep { display: grid; gap: 7px; margin-top: 24px; padding: 16px 0; border-top: 1px solid rgba(60,53,82,.12); border-bottom: 1px solid rgba(60,53,82,.12); }
 .estimator-upkeep > span { color: #73766e; font-size: 10px; }
 .estimator-upkeep b { color: #29253a; font-size: 14px; }
 .estimator-upkeep small { max-width: 300px; color: #7e7d82; font-size: 9px; line-height: 1.55; }
-.estimator-budget-status { margin-top: 16px; padding: 13px 14px; border-radius: 11px; color: #3f3a4c; background: #ece8f6; }
-.estimator-budget-status.below { color: #8a3e31; background: #fff0ed; }
-.estimator-budget-status.covers { color: #31573d; background: #edf5e9; }
-.estimator-budget-status b { display: block; font-size: 11px; }
-.estimator-budget-status p { margin: 5px 0 0; font-size: 10px; line-height: 1.55; }
 .estimator-cta { width: 100%; justify-content: space-between; margin-top: 20px; }
 .estimator-disclaimer { display: block; margin-top: 13px; color: #777a72; font-size: 9px; line-height: 1.55; }
 .estimator-notes,.estimator-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; padding: 78px 0; border-top: 1px solid var(--line); }
