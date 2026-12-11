@@ -19,7 +19,7 @@ export const team = [
 
 export const faqs = [
   { q: 'What does Symmetric Code build?', a: 'We work on business websites, web applications, mobile apps, POS systems, custom software, AI features and workflow automation.' },
-  { q: 'Which businesses do you work with?', a: 'We are interested in helping clinics, real estate teams, construction businesses, home service providers and other growing companies. Tell us about your business and we can discuss the right fit.' },
+  { q: 'Which businesses do you work with?', a: 'We work with clinics, real estate teams, construction businesses, home service providers, restaurants, professional service firms, retailers and other growing companies. We are based in Hyderabad, Sindh and discuss projects with local and international clients, including U.S. businesses.' },
   { q: 'How does a project begin?', a: 'We start with a conversation about your goals, users, requirements and timeline. After that, we can outline a proposed scope and next steps.' },
   { q: 'How do I discuss a project?', a: 'Send a consultation request through the contact page or email symmetriccode01@gmail.com. The team can arrange a call to discuss your project.' },
   { q: 'How large is the team?', a: 'Symmetric Code is a five-person software team and is open to discussing projects with businesses internationally.' },

@@ -25,6 +25,9 @@
 - [Real estate software](https://symmetriccode.tech/solutions/real-estate)
 - [Construction software](https://symmetriccode.tech/solutions/construction)
 - [Home service software](https://symmetriccode.tech/solutions/home-services)
+- [Restaurant websites and POS workflows](https://symmetriccode.tech/solutions/restaurants)
+- [Professional services websites and client intake](https://symmetriccode.tech/solutions/professional-services)
+- [Retail ecommerce websites and POS workflows](https://symmetriccode.tech/solutions/retail-ecommerce)
 
 ## Guides
 - [Business software and custom development insights](https://symmetriccode.tech/insights)

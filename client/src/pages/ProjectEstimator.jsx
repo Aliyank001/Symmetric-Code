@@ -176,7 +176,7 @@ export default function ProjectEstimator() {
           <strong className="estimator-price">Scope summary</strong>
           <ul className="estimator-summary-list"><li>Market: {currency === 'USD' ? 'International clients' : 'Pakistan clients'}</li>{type === 'website' && <li>{pageCount} page{pageCount === 1 ? '' : 's'} · {selectedPageType}</li>}<li>{selectedFeatures.length ? selectedFeatures.join(', ') : 'Core features only'}</li>{budget && <li>Budget band: {budget}</li>}</ul>
           <div className="estimator-upkeep"><span>What happens next</span><b>We review your scope and goals</b><small>We’ll discuss priorities, delivery needs and a suitable first phase before preparing a tailored written proposal.</small></div>
-          <a className="button button-dark estimator-cta" href={inquiryUrl}>Request a tailored estimate <ArrowUpRight size={16} /></a>
+          <Link className="button button-dark estimator-cta" to={inquiryUrl}>Request a tailored estimate <ArrowUpRight size={16} /></Link>
           <small className="estimator-disclaimer">Your selections will be added to the contact form. Sending a request does not commit you to a project or price.</small>
         </aside>
       </section>
@@ -190,7 +190,7 @@ export default function ProjectEstimator() {
         <div><span className="eyebrow">COMMON QUESTIONS</span><h2>Before you<br /><em>set a budget.</em></h2></div>
         <div className="estimator-faq-list">{faqs.map((item, index) => <details key={item.q} open={index === 0}><summary>{item.q}<ChevronDown size={16} /></summary><p>{item.a}</p></details>)}</div>
       </section>
-      <section className="estimator-next-step"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Turn a rough idea<br /><em>into a clear plan.</em></h2><p>Share your project brief and we’ll help you work out what belongs in the first release.</p></div><a className="button button-dark" href={inquiryUrl}>Send my project brief <ArrowUpRight size={16} /></a></section>
+      <section className="estimator-next-step"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Turn a rough idea<br /><em>into a clear plan.</em></h2><p>Share your project brief and we’ll help you work out what belongs in the first release.</p></div><Link className="button button-dark" to={inquiryUrl}>Send my project brief <ArrowUpRight size={16} /></Link></section>
     </main>
   </>;
 }
