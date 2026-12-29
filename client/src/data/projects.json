@@ -1,5 +1,16 @@
 [
   {
+    "id": "projecttrack",
+    "title": "ProjectTrack",
+    "image": "/images/projects/covers/projecttrack-cover.webp",
+    "description": "ProjectTrack is a team project management dashboard built to organize workspaces, track assigned tasks, and keep deliverables moving from planning to launch",
+    "liveUrl": "https://project-tracking-system-0f2y.onrender.com/",
+    "githubUrl": "https://github.com/Aliyank001/Project-Tracking-System",
+    "category": "Tools & platforms",
+    "type": "Team dashboard",
+    "sourceType": "deployed"
+  },
+  {
     "id": "client-requirement",
     "title": "Client Requirement Website",
     "image": "/images/projects/covers/client-project-portal.jpg",
