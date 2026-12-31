@@ -20,9 +20,9 @@ The local Express contact API requires SMTP credentials in `server/.env`; never 
 
 - Create a Cloudflare Pages project from this repository with the project root set to `client`, build command `npm run build`, and output directory `dist`. The `client/functions/` folder supplies the form API at `/api/contact` and `/api/health`; the frontend calls the API on the same origin.
 - Set Pages build variables `VITE_SITE_URL=https://symmetriccode.tech`, `VITE_EMAIL_ENABLED=true`, and `VITE_TURNSTILE_SITE_KEY` to the public key for the production Turnstile widget. The frontend uses same-origin `/api/contact` in production.
-- In Pages > Settings > Variables and Secrets, add `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` as encrypted secrets. Set `CONTACT_FROM_EMAIL` to a sender verified with Resend and `CONTACT_TO_EMAIL=symmetriccode01@gmail.com`. Keep these values server-side; never use a `VITE_` prefix for secrets.
+- In Pages > Settings > Variables and Secrets, add `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` as encrypted secrets. Set `CONTACT_FROM_EMAIL` to a sender verified with Resend and `CONTACT_TO_EMAIL=symmetriccode01@gmail.com` so form submissions continue reaching the existing inbox. Keep these values server-side; never use a `VITE_` prefix for secrets.
 - Create the Turnstile widget for `symmetriccode.tech` (and `www.symmetriccode.tech` if used), then configure its secret and public site key in the matching Pages environments. Local secret names are listed in `client/.dev.vars.example`.
-- Verify `/api/health`, then submit the live form and confirm the normal email body arrives in the Gmail inbox. The message includes the submitter's name, email, company, selected service, and project details; no PDF is attached.
+- Verify `/api/health`, then submit the live form and confirm the normal email body arrives at `symmetriccode01@gmail.com`. The message includes the submitter's name, email, company, selected service, and project details; no PDF is attached.
 
 The `server/` Express API remains for local development. Production form delivery uses the Cloudflare Pages Function and Resend. Turnstile verification, fixed server-side recipients, request validation, a honeypot, and Resend idempotency keys protect the public form.
 

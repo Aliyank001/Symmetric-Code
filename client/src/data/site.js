@@ -234,17 +234,26 @@ export const services = [
 ];
 
 export const team = [
-  { name: 'Aliyan', focus: 'Symmetric Code team' },
-  { name: 'Tayyab', focus: 'Symmetric Code team' },
-  { name: 'Ahmed', focus: 'Symmetric Code team' },
-  { name: 'Saim', focus: 'Symmetric Code team' },
-  { name: 'Rohail', focus: 'Symmetric Code team' },
+  {
+    name: 'Aliyan',
+    slug: 'aaliyan',
+    focus: 'CEO & Founder',
+    position: 'CEO & Founder',
+    role: 'Backend Developer',
+    qualification: 'Software Engineer',
+    description: 'CEO & Founder at Symmetric Code, focused on backend development and building reliable foundations for business software.',
+    seoTitle: 'Aaliyan — CEO & Founder',
+  },
+  { name: 'Tayyab', slug: 'tayyab', focus: 'Software Designer', position: 'Software Designer', role: 'UI / UX Designer', qualification: 'Software Engineer' },
+  { name: 'Ahmed', slug: 'ahmed', focus: 'AI Engineer', position: 'AI Engineer', role: 'n8n Automation', qualification: 'Software Engineer' },
+  { name: 'Saim', slug: 'saim', focus: 'Software Quality Assurance', position: 'Software Quality Assurance', role: 'Tester, Bug Hunter', qualification: 'Software Engineer' },
+  { name: 'Ruhail', slug: 'ruhail', focus: 'Digital Marketer', position: 'Digital Marketer', role: 'SEO, AEO, GEO', qualification: 'Diploma in Digital Marketing' },
 ];
 
 export const faqs = [
   { q: 'What does Symmetric Code build?', a: 'We work on business websites, web applications, mobile apps, POS systems, custom software, AI features and workflow automation.' },
   { q: 'Which businesses do you work with?', a: 'We work with clinics, real estate teams, construction businesses, home service providers, restaurants, professional service firms, retailers and other growing companies. We are based in Hyderabad, Sindh and discuss projects with local and international clients, including U.S. businesses.' },
   { q: 'How does a project begin?', a: 'We start with a conversation about your goals, users, requirements and timeline. After that, we can outline a proposed scope and next steps.' },
-  { q: 'How do I discuss a project?', a: 'Send a consultation request through the contact page or email symmetriccode01@gmail.com. The team can arrange a call to discuss your project.' },
+  { q: 'How do I discuss a project?', a: 'Send a consultation request through the contact page or email contact@symmetriccode.tech. The team can arrange a call to discuss your project.' },
   { q: 'How large is the team?', a: 'Symmetric Code is a five-person software team and is open to discussing projects with businesses internationally.' },
 ];

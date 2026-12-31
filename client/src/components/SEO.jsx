@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { primaryEmail } from '../data/emailConfig.js';
 
 export default function SEO({ title, description, path = '', image = '/images/symmetric-code-logo-transparent.png', faqItems = [], serviceData = null, articleData = null, noindex = false }) {
   const fullTitle = title
@@ -11,7 +12,7 @@ export default function SEO({ title, description, path = '', image = '/images/sy
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Symmetric Code',
-    email: 'symmetriccode01@gmail.com',
+    email: primaryEmail,
     telephone: '+923083504631',
     url: siteUrl,
     logo: `${siteUrl}/images/symmetric-code-mark-192.png`,

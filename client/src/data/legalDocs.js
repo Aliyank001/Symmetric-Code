@@ -11,7 +11,7 @@ export const legalDocs = [
       ['Services and outcomes', 'Service descriptions explain areas Symmetric Code may work on. They do not promise a particular business, search ranking, revenue, performance or project outcome. Any project commitment must be described in a written proposal or project agreement accepted by both parties.'],
       ['Portfolio examples', 'The Work page contains links and preview images for selected projects. A project’s live site and source repository may be controlled by a client or another party and can change independently.'],
       ['Third-party content', 'Links to third-party websites are provided for convenience. Symmetric Code does not control those websites or make guarantees about their content, privacy practices, security or availability.'],
-      ['Contact', 'Questions about this disclaimer can be sent to symmetriccode01@gmail.com.'],
+      ['Contact', 'Questions about this disclaimer can be sent to contact@symmetriccode.tech or symmetriccode01@gmail.com.'],
     ],
   },
   {
@@ -27,7 +27,7 @@ export const legalDocs = [
       ['5. Third-party websites', 'This website may link to third-party websites, including portfolio demos and source-code repositories. We do not control those websites; their own terms and privacy notices apply.'],
       ['6. Availability and liability', 'The website is provided for general information and may occasionally be unavailable or contain errors. Nothing in these terms limits rights or liabilities that applicable law does not allow to be limited.'],
       ['7. Changes and governing law', 'We may update these terms by publishing a revised version with a new effective date. These terms are intended to be governed by the laws of Pakistan, subject to mandatory protections that apply to a visitor under applicable law.'],
-      ['8. Contact', 'Questions about these terms can be sent to symmetriccode01@gmail.com.'],
+      ['8. Contact', 'Questions about these terms can be sent to contact@symmetriccode.tech or symmetriccode01@gmail.com.'],
     ],
   },
   {
@@ -36,14 +36,14 @@ export const legalDocs = [
     description: 'How Symmetric Code handles information submitted through this website.',
     effectiveDate,
     sections: [
-      ['1. Who is responsible', 'Symmetric Code, based in Hyderabad, Sindh, Pakistan, is responsible for handling inquiries submitted through this website. Privacy questions or requests can be sent to symmetriccode01@gmail.com.'],
+      ['1. Who is responsible', 'Symmetric Code, based in Hyderabad, Sindh, Pakistan, is responsible for handling inquiries submitted through this website. Privacy questions or requests can be sent to contact@symmetriccode.tech or symmetriccode01@gmail.com.'],
       ['2. Information you provide', 'The consultation form asks for your name, work email, company (optional), selected service and project description. If you contact us by email or phone, we receive the information you choose to share. Please do not send sensitive personal information through the project inquiry form.'],
       ['3. How we use information', 'We use inquiry details to respond to you, discuss a possible project and manage related business correspondence. The consultation form sends the information to our email inbox through Resend. The website does not save consultation submissions in its own database. Access to that inbox is limited to the account owner.'],
       ['4. Service providers', 'The website and form service use Cloudflare Pages, Cloudflare Turnstile for form security, Resend for email delivery and Google Fonts for typography. These providers may process technical information needed to deliver and protect their services, under their own privacy terms and settings.'],
       ['5. Retention and security', 'If an inquiry does not become a project, we keep its email only for as long as needed to respond and handle related business correspondence, then delete it as part of our normal inbox management. We use reasonable safeguards, but no internet transmission or storage system can be guaranteed completely secure.'],
       ['6. Your choices and requests', 'You can email us to ask about, correct or request deletion of information you sent us. The rights available and any response requirements depend on the laws that apply to you. We will consider and handle requests under applicable law.'],
       ['7. Children and updates', 'This website is intended for business audiences and is not designed to collect children’s information. We may revise this policy when our information practices change; the effective date will be updated when a revised policy is published.'],
-      ['8. Contact', 'Privacy questions or requests: symmetriccode01@gmail.com.'],
+      ['8. Contact', 'Privacy questions or requests: contact@symmetriccode.tech or symmetriccode01@gmail.com.'],
     ],
   },
   {
@@ -56,7 +56,7 @@ export const legalDocs = [
       ['2. Security and third-party resources', 'The consultation form uses Cloudflare Turnstile as a security check. The site also requests font files from Google Fonts. When your browser contacts these providers, they may receive technical connection information needed to deliver their services. Links to external portfolio and source-code sites are not embedded content; opening them takes you to those sites.'],
       ['3. Future tracking tools', 'If we add analytics, advertising or other non-essential tracking, we will update this notice and provide any choices required by applicable law before those tools are used.'],
       ['4. Managing browser storage', 'You can review or clear site data through your browser settings. Blocking some resources may affect how the website appears or works.'],
-      ['5. Contact', 'Questions about this notice can be sent to symmetriccode01@gmail.com.'],
+      ['5. Contact', 'Questions about this notice can be sent to contact@symmetriccode.tech or symmetriccode01@gmail.com.'],
     ],
   },
   {
@@ -73,7 +73,7 @@ export const legalDocs = [
       ['5. Ownership and third-party materials', 'The proposal or statement of work explains ownership and licensing for custom deliverables, pre-existing tools and third-party materials, including open-source software, fonts, media and external services.'],
       ['6. Confidentiality, data and security', 'If a project involves confidential information or personal data, the parties agree in writing how it may be used, protected, retained and handled, including any additional data-processing terms that are needed.'],
       ['7. Support and ending a project', 'Any warranty, post-launch support, maintenance, service levels, cancellation, termination, payment for completed work and refund terms are specified in the project documents.'],
-      ['8. Legal terms and signatures', 'The signed proposal or statement of work identifies the parties and the governing law and dispute process for that engagement. It must be accepted by authorized representatives before project work proceeds. Contact symmetriccode01@gmail.com to discuss a project.'],
+      ['8. Legal terms and signatures', 'The signed proposal or statement of work identifies the parties and the governing law and dispute process for that engagement. It must be accepted by authorized representatives before project work proceeds. Contact contact@symmetriccode.tech or symmetriccode01@gmail.com to discuss a project.'],
     ],
   },
 ];
