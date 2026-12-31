@@ -94,7 +94,8 @@ export default function ProjectEstimator() {
   const [features, setFeatures] = useState([]);
   const [budget, setBudget] = useState('');
   const [currency, setCurrency] = useState('PKR');
-  const [pageCount, setPageCount] = useState(5);
+  const [pageCount, setPageCount] = useState('5');
+  const pageCountValue = Math.min(100, Math.max(0, Math.trunc(Number(pageCount) || 0)));
   const [pageType, setPageType] = useState('standard');
   const selectedType = projectTypes[type];
   const selectedPageType = pageRates[currency][pageType];
@@ -104,7 +105,7 @@ export default function ProjectEstimator() {
     'Project: ' + selectedType.label + '.',
     'Client market: ' + (currency === 'USD' ? 'International (USD)' : 'Pakistan (PKR)') + '.',
     'Scope starting point: ' + scopes[scopeIndex].label + '.',
-    type === 'website' ? 'Website pages: ' + pageCount + '; additional page type: ' + selectedPageType + '.' : null,
+    type === 'website' ? 'Website pages: ' + pageCountValue + '; additional page type: ' + selectedPageType + '.' : null,
     'Selected features: ' + (selectedFeatures.join(', ') || 'Core features only') + '.',
     'Budget band: ' + (budget || 'Not selected') + '.',
     'Please review this scope and send a tailored written proposal. I understand this planner is not a final quote or commitment.',
@@ -156,7 +157,7 @@ export default function ProjectEstimator() {
           <fieldset className="estimator-step">
             <legend><span>04 / FEATURES</span><strong>What should it include?</strong><small>Select what applies; you can refine this later.</small></legend>
             {type === 'website' && <>
-              <label className="estimator-pages-input"><span>Approximate number of pages</span><input type="number" min="1" max="100" step="1" inputMode="numeric" value={pageCount} onChange={event => setPageCount(Math.min(100, Math.max(1, Math.trunc(Number(event.target.value) || 1))))} aria-label="Approximate number of website pages" /><small>Page count and page type help us understand the work. The final scope and fee are confirmed after review.</small></label>
+              <label className="estimator-pages-input"><span>Approximate number of pages</span><input type="number" min="0" max="100" step="1" inputMode="numeric" value={pageCount} onChange={event => setPageCount(event.target.value)} onBlur={() => setPageCount(String(pageCountValue))} aria-label="Approximate number of website pages" /><small>Page count and page type help us understand the work. The final scope and fee are confirmed after review.</small></label>
               <label className="estimator-page-type"><span>What best describes most extra pages?</span><select value={pageType} onChange={event => setPageType(event.target.value)}>{Object.entries(pageRates[currency]).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
             </>}
             <div className="estimator-feature-list">
@@ -174,7 +175,7 @@ export default function ProjectEstimator() {
           <div className="estimator-result-top"><span className="eyebrow">YOUR PROJECT BRIEF</span><span className="estimator-market-label">{currency === 'USD' ? 'INTERNATIONAL / USD' : 'PAKISTAN / PKR'}</span></div>
           <p className="estimator-result-type">{selectedType.label} · {scopes[scopeIndex].label}</p>
           <strong className="estimator-price">Scope summary</strong>
-          <ul className="estimator-summary-list"><li>Market: {currency === 'USD' ? 'International clients' : 'Pakistan clients'}</li>{type === 'website' && <li>{pageCount} page{pageCount === 1 ? '' : 's'} · {selectedPageType}</li>}<li>{selectedFeatures.length ? selectedFeatures.join(', ') : 'Core features only'}</li>{budget && <li>Budget band: {budget}</li>}</ul>
+          <ul className="estimator-summary-list"><li>Market: {currency === 'USD' ? 'International clients' : 'Pakistan clients'}</li>{type === 'website' && <li>{pageCountValue} page{pageCountValue === 1 ? '' : 's'} · {selectedPageType}</li>}<li>{selectedFeatures.length ? selectedFeatures.join(', ') : 'Core features only'}</li>{budget && <li>Budget band: {budget}</li>}</ul>
           <div className="estimator-upkeep"><span>What happens next</span><b>We review your scope and goals</b><small>We’ll discuss priorities, delivery needs and a suitable first phase before preparing a tailored written proposal.</small></div>
           <Link className="button button-dark estimator-cta" to={inquiryUrl}>Request a tailored estimate <ArrowUpRight size={16} /></Link>
           <small className="estimator-disclaimer">Your selections will be added to the contact form. Sending a request does not commit you to a project or price.</small>

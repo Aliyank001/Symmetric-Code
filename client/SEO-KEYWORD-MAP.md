@@ -20,12 +20,12 @@ This is the initial page-to-search-intent map for the current site. It is an edi
 | `/pricing` | Custom software project pricing process | Scope, proposal, milestones |
 | `/about` | Symmetric Code software team | Team, approach, company details |
 | `/insights` | Business software and website guides | Articles grouped by service topic |
-| Custom software article | When a business needs custom software | Workarounds, integrations, POS workflows |
-| Website planning article | Business website development planning | Service pages, content, contact flows |
-| Mobile app article | When a business needs an app | User need, mobile website comparison, first release |
-| POS article | Custom POS vs off-the-shelf software | Checkout, inventory, integrations, operations |
+| Custom software article | Signs your business needs custom software | Workarounds, integrations, POS workflows |
+| Website planning article | Business website development strategy | Service pages, content, contact flows, business goals |
+| Mobile app article | Does my business need an app? | User need, mobile website comparison, first release |
+| POS article | Should I use customizable point-of-sale software for my business? | Checkout, inventory, integrations, operations |
 | AI article | Practical AI solutions for business workflows | Data, human review, testing |
-| Automation article | What to automate first in a business | Process mapping, exceptions, monitoring |
+| Automation article | What to automate first and when; process and automation best practices | No-code options, process mapping, exceptions, monitoring |
 
 ## Content rules
 
