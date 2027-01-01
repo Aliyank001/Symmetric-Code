@@ -92,6 +92,7 @@ function SocialIcon({ network }) {
 
 const companySocials = [
   { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/symmetric_code/' },
+  { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/symmetric-code/' },
   { network: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@symmetriccode' },
   { network: 'facebook', label: 'Profile', ariaLabel: 'Facebook profile', href: 'https://www.facebook.com/share/1EBaqnxwpr/' },
   { network: 'facebook', label: 'Page', ariaLabel: 'Facebook page', href: 'https://www.facebook.com/share/1FeqhHXqVw/' },
